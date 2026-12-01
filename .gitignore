@@ -1,0 +1,9 @@
+.venv
+.pixi
+.pixi-ws
+__pycache__/
+*.pyc
+.DS_Store
+build/
+install/
+log/
