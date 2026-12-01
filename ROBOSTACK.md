@@ -42,6 +42,8 @@ Każdy `pixi shell` automatycznie ładuje ROS 2 Jazzy oraz zbudowane paczki z `.
 | Komenda | Co robi |
 |---|---|
 | `pixi run build` | buduje paczki z `src/` do `.pixi-ws/` (`--symlink-install`) |
+| `pixi run sim` | odpala symulację FOSSBota (`simple_shapes.sdf` + RViz2) |
+| `pixi run sim-no-rviz` | symulacja bez RViz2 (np. gdy używasz osobnego RViz2 lub Foxglove) |
 | `pixi run teleop` | sterowanie klawiaturą (`/cmd_vel`) |
 | `pixi run rviz` | otwiera natywne okno `rviz2` |
 | `pixi run foxglove` | uruchamia mostek WebSocket dla Foxglove Studio (`ws://localhost:8765`) |
