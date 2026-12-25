@@ -44,6 +44,12 @@ ninja = "*"
 compilers = "*"
 pkg-config = "*"
 
+[pypi-options]
+no-build = true
+
+[pypi-dependencies]
+mediapipe = "*"
+
 [tasks]
 # Budowanie paczek z src/ do osobnego katalogu .pixi-ws (nie koliduje z Dockerem)
 build = """

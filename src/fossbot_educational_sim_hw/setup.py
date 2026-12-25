@@ -17,7 +17,7 @@ setup(
     maintainer_email='todo@todo.com',
     description='Motor enable and e-stop services for the simulated FOSSBot',
     license='MIT',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'sim_hw_node = fossbot_educational_sim_hw.sim_hw_node:main',
