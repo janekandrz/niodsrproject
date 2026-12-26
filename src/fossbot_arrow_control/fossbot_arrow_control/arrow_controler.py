@@ -2,6 +2,7 @@ import signal
 import sys
 
 from geometry_msgs.msg import Twist
+from std_msgs.msg import Bool
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
 import rclpy
@@ -15,6 +16,8 @@ class ArrowControl(Node):
         self.declare_parameter('linear_speed', 0.2)   # m/s
         self.declare_parameter('angular_speed', 1.0)  # rad/s
         self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.focused = False
+        self.focus_sub = self.create_subscription(Bool, '/face_focus/focused', self.on_focus , 1)
 
     def drive(self, forward, turn):
         """Jedź; forward i turn to -1, 0 albo 1 (turn=1 to skręt w lewo)."""
@@ -22,6 +25,9 @@ class ArrowControl(Node):
         msg.linear.x = forward * self.get_parameter('linear_speed').value
         msg.angular.z = turn * self.get_parameter('angular_speed').value
         self.pub.publish(msg)
+
+    def on_focus(self, msg):
+        self.focused = msg.data
 
 
 class ArrowWindow(QWidget):
@@ -73,6 +79,9 @@ class ArrowWindow(QWidget):
 
         forward = (Qt.Key_Up in self.pressed) - (Qt.Key_Down in self.pressed)
         turn = (Qt.Key_Left in self.pressed) - (Qt.Key_Right in self.pressed)
+
+        if not self.node.focused:
+            forward = turn = 0
 
         if self.pressed or self.moving:
             self.node.drive(forward, turn)

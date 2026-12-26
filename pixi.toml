@@ -65,6 +65,7 @@ clean-ws = "rm -rf .pixi-ws"
 sim = "ros2 launch fossbot_educational_description single.launch.py world:=simple_shapes.sdf"
 sim-no-rviz = "ros2 launch fossbot_educational_description single.launch.py world:=simple_shapes.sdf rviz:=false"
 teleop = "ros2 run teleop_twist_keyboard teleop_twist_keyboard"
+face-focus = "ros2 run fossbot_face_focus face_focus"
 rviz = "rviz2"
 foxglove = "ros2 launch foxglove_bridge foxglove_bridge_launch.xml"
 

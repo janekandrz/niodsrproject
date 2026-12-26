@@ -45,6 +45,7 @@ Każdy `pixi shell` automatycznie ładuje ROS 2 Jazzy oraz zbudowane paczki z `.
 | `pixi run sim` | odpala symulację FOSSBota (`simple_shapes.sdf` + RViz2) |
 | `pixi run sim-no-rviz` | symulacja bez RViz2 (np. gdy używasz osobnego RViz2 lub Foxglove) |
 | `pixi run teleop` | sterowanie klawiaturą (`/cmd_vel`) |
+| `pixi run face-focus` | sprawdza z kamery, czy patrzysz na ekran (`/face_focus/state`) |
 | `pixi run rviz` | otwiera natywne okno `rviz2` |
 | `pixi run foxglove` | uruchamia mostek WebSocket dla Foxglove Studio (`ws://localhost:8765`) |
 | `pixi run nodes` | lista aktywnych nodów (`ros2 node list`) |
@@ -65,6 +66,30 @@ Każdy `pixi shell` automatycznie ładuje ROS 2 Jazzy oraz zbudowane paczki z `.
   ```bash
   ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
   ```
+
+## Wykrywanie skupienia (`face_focus`)
+
+`pixi run face-focus` otwiera kamerę komputera i publikuje:
+
+- `/face_focus/state` (`std_msgs/String`): `focused`, `away` albo `no_face`,
+- `/face_focus/focused` (`std_msgs/Bool`): `true` tylko dla `focused`.
+
+Po starcie spójrz na środek ekranu i naciśnij `C` w oknie podglądu. Kalibracja działa do zamknięcia noda; wypisane wartości `center_yaw` i `center_pitch` możesz podać przy następnym starcie:
+
+```bash
+pixi run face-focus --ros-args -p center_yaw:=1.5 -p center_pitch:=-12.0
+```
+
+| Parametr | Domyślnie | Znaczenie |
+|---|---|---|
+| `camera` | `0` | numer kamery (na Macu iPhone też może być na liście) |
+| `preview` | `true` | okno z podglądem |
+| `max_yaw`, `max_pitch` | `20.0`, `15.0` | dozwolone odchylenie wzroku od środka ekranu, w stopniach |
+| `center_yaw`, `center_pitch` | `0.0`, `-10.0` | kierunek środka ekranu względem kamery, w stopniach |
+| `eye_range` | `30.0` | ile stopni to pełne wychylenie oczu |
+| `hold_time` | `0.5` | po ilu sekundach zmienia się stan |
+
+Na macOS terminal musi mieć dostęp do kamery (Ustawienia systemowe → Prywatność i ochrona → Kamera).
 
 ## Opcjonalny frontend w przeglądarce (Foxglove Studio)
 
