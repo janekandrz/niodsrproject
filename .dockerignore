@@ -1,0 +1,5 @@
+.git
+.pixi
+.pixi-ws
+**/__pycache__
+**/.DS_Store

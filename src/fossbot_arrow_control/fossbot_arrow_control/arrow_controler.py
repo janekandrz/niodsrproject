@@ -89,7 +89,11 @@ class ArrowWindow(QWidget):
 
         names = [name for key, name in self.ARROWS.items()
                  if key in self.pressed]
-        self.label.setText(' + '.join(names) or 'stop')
+
+        if self.node.focused:
+            self.label.setText(' + '.join(names) or 'stop')
+        else:
+            self.label.setText('operator not focused')
 
 
 def main(args=None):

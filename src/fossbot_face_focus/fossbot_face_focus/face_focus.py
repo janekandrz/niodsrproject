@@ -53,7 +53,7 @@ class FaceFocus(Node):
                 running_mode=vision.RunningMode.VIDEO,
                 output_face_blendshapes=True,
                 output_facial_transformation_matrixes=True))
-        self.camera = cv2.VideoCapture(self.get_parameter('camera').value,1)
+        self.camera = cv2.VideoCapture(self.get_parameter('camera').value)  # pyright: ignore
 
     def step(self):
         """Przetwórz jedną klatkę i opublikuj stan; zwróć klatkę lub None."""

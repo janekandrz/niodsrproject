@@ -1,0 +1,42 @@
+services:
+  robot:
+    build:
+      context: .
+      dockerfile: docker/robot.Dockerfile
+    ports:
+      - "127.0.0.1:6080:80"
+    shm_size: 512m
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      DISPLAY: ":1"
+      ROS_DOMAIN_ID: "0"
+      WORLD: simple_shapes.sdf
+    volumes:
+      - x11:/tmp/.X11-unix
+    healthcheck:
+      test: ["CMD-SHELL", "gosu ubuntu xhost | grep -q LOCAL"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    restart: unless-stopped
+
+  nodes:
+    build:
+      context: .
+      dockerfile: docker/nodes.Dockerfile
+    depends_on:
+      6:
+        condition: service_healthy
+    environment:
+      DISPLAY: ":1"
+      QT_X11_NO_MITSHM: "1"
+      ROS_DOMAIN_ID: "0"
+    volumes:
+      - x11:/tmp/.X11-unix:ro
+      - ./src/fossbot_arrow_control:/ws/src/fossbot_arrow_control:ro
+      - ./src/fossbot_face_focus:/ws/src/fossbot_face_focus:ro
+    restart: unless-stopped
+
+volumes:
+  x11:
