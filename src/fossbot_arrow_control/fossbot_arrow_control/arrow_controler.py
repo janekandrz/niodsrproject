@@ -50,13 +50,13 @@ class ArrowWindow(QWidget):
         self.timer.timeout.connect(self.update_robot)
         self.timer.start(50)  # 20 razy na sekundę
 
-    def keyPressEvent(self, event):  # noqa: N802 (nazwa narzucona przez Qt)
+    def keyPressEvent(self, event):
         if event.key() in self.ARROWS:
             self.pressed.add(event.key())
         else:
             super().keyPressEvent(event)
 
-    def keyReleaseEvent(self, event):  # noqa: N802
+    def keyReleaseEvent(self, event):
         # Przytrzymany klawisz wysyła też sztuczne "puszczenia" - pomijamy je.
         if event.key() in self.ARROWS and not event.isAutoRepeat():
             self.pressed.discard(event.key())
