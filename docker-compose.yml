@@ -36,6 +36,7 @@ services:
       - x11:/tmp/.X11-unix:ro
       - ./src/fossbot_arrow_control:/ws/src/fossbot_arrow_control:ro
       - ./src/fossbot_face_focus:/ws/src/fossbot_face_focus:ro
+      - ./src/fossbot_telemetry:/ws/src/fossbot_telemetry:ro
     restart: unless-stopped
 
 volumes:

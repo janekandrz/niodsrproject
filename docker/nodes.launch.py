@@ -8,4 +8,6 @@ def generate_launch_description():
              output='screen'),
         Node(package='fossbot_face_focus', executable='face_focus',
              output='screen'),
+        Node(package='fossbot_telemetry', executable='telemetry',
+             output='screen'),
     ])

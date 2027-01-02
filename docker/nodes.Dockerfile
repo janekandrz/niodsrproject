@@ -23,6 +23,7 @@ RUN pip install --no-cache-dir --break-system-packages --ignore-installed \
 WORKDIR /ws
 COPY src/fossbot_arrow_control src/fossbot_arrow_control
 COPY src/fossbot_face_focus src/fossbot_face_focus
+COPY src/fossbot_telemetry src/fossbot_telemetry
 RUN . /opt/ros/jazzy/setup.sh && colcon build --symlink-install
 
 COPY docker/nodes.launch.py /ws/nodes.launch.py
