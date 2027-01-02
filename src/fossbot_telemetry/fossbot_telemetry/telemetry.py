@@ -38,8 +38,8 @@ class TelemetryNode(Node):
         odom_topic = self.get_parameter('odom_topic').value
         focus_topic = self.get_parameter('focus_topic').value
 
-        self.create_subscription(Odometry, odom_topic, self.on_odom, 1)
-        self.create_subscription(Bool, focus_topic, self.on_focus, 1)
+        self.create_subscription(Odometry, odom_topic, self.on_odom, 1) # pyright: ignore
+        self.create_subscription(Bool, focus_topic, self.on_focus, 1) # pyright: ignore
 
     def on_odom(self, msg: Odometry) -> None:
         self.linear_vel = float(msg.twist.twist.linear.x)
@@ -56,7 +56,7 @@ class TelemetryWindow(QWidget):
         super().__init__()
         self.node = node
         self.start_time = time.monotonic()
-        self.buffer = TelemetryBuffer(node.get_parameter('window_sec').value)
+        self.buffer = TelemetryBuffer(node.get_parameter('window_sec').value) # pyright: ignore
         self._spans = []
 
         self.setWindowTitle('FossBot - telemetria prędkości')
@@ -79,7 +79,7 @@ class TelemetryWindow(QWidget):
         layout.addLayout(header)
         layout.addWidget(self.canvas, stretch=1)
 
-        update_hz = max(1.0, float(node.get_parameter('update_hz').value))
+        update_hz = max(1.0, float(node.get_parameter('update_hz').value)) # pyright: ignore
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_plot)
         self.timer.start(int(1000 / update_hz))
